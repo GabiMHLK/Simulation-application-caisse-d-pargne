@@ -18,4 +18,5 @@ class Client {
         string getAdresse() const;
         string getEmail() const;
         string getNumeroTelephone() const;
+        int getIDClient() const;
 };

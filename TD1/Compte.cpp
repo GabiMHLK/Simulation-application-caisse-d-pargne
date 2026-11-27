@@ -2,7 +2,7 @@
 #include <iostream>
 using namespace std;
 
-Compte::Compte(Client proprietaire,int ID_compte, double solde, string mdp, int RIB, string IBAN) : 
+Compte::Compte(Client proprietaire,int ID_compte, int solde, string mdp, int RIB, string IBAN) : 
     propretaire(proprietaire), 
     ID_compte(ID_compte), 
     solde(solde), 
@@ -34,7 +34,12 @@ int Compte::getID_compte() const {
     return ID_compte;
 }
 
-double Compte::getSolde() const {
+int Compte::getSolde() const {
+    return solde;
+}
+
+int Compte::setSolde(int nouveau_solde) {
+    solde = nouveau_solde;
     return solde;
 }
 
@@ -45,3 +50,8 @@ int Compte::getRIB() const {
 string Compte::getIBAN() const {
     return IBAN;
 }
+
+Client Compte::getProprietaire() const {
+    return propretaire;
+}
+//directx 11

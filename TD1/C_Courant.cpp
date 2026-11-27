@@ -20,29 +20,24 @@ int Courant::getPlafond_Retrait() const {
     return plafond_retrait;
 }
 
-
-
-void Courant::setPlafond() {
-    string rep;
-    cout << "Voulez vous augmenter votre plafond ? [O] : oui / [N] : non" << endl << "Il vous reste " << nb_plafond << " augmentations." << endl;
-    cout << "Il passera de " << plafond_pay << "$ à " << extension_plafond << "$ pour les payements et de " << plafond_retrait << "$ à " << extension_retrait << "$ pour les retraits." << endl;
-    cin >> rep;
-    if (rep == "O" || rep == "o"){
-        if (nb_plafond > 0) {
-            plafond_pay = extension_plafond;
-            plafond_retrait = extension_retrait;
-            nb_plafond--;
-            cout << "Votre plafond a été augmenté. Il vous reste " << nb_plafond << " augmentations." << endl;
-        }
-        else {
-            cout << "Vous n'avez plus d'augmentation de plafond disponible." << endl << "Veuillez contacter votre agence pour en obtenir de nouveaux." << endl;
-        }
-    }
-    else if (rep == "N" || rep == "n"){
-        cout << "Vous avez choisi de ne pas augmenter votre plafond." << endl;
-    }
-    else {
-        cout << "Réponse invalide. Veuillez entrer [O] pour oui ou [N] pour non." << endl;
-    }
+int Courant::getNbPlafond() const {
+    return nb_plafond;
 }
 
+int Courant::getExtensionPlafond() const {
+    return extension_plafond;
+}
+
+int Courant::getExtensionRetrait() const {
+    return extension_retrait;
+}
+
+void Courant::setPlafond(int nouveau_plafond_pay, int nouveau_plafond_retrait) {
+    Courant::plafond_pay = nouveau_plafond_pay;
+    Courant::plafond_retrait = nouveau_plafond_retrait;
+    
+}
+
+void Courant::setNbPlafond(int nouveau_nb_plafond) {
+    Courant::nb_plafond = nouveau_nb_plafond;
+}

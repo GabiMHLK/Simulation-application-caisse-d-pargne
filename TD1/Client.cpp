@@ -33,3 +33,7 @@ string Client::getEmail() const {
 string Client::getNumeroTelephone() const {
     return numero_telephone;
 }
+
+int Client::getIDClient() const {
+    return ID_client;
+}
